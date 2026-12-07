@@ -2,7 +2,8 @@ name: Track gold rate
 
 on:
   schedule:
-    - cron: "30 5,10 * * *"   # UTC -> 10:00 AM and 4:00 PM IST
+    - cron: "30 4 * * *"
+    - cron: "40 11 * * *" # UTC -> 10:00 AM and 10 IST
   workflow_dispatch:           # lets you run it manually from the Actions tab
 
 permissions:
