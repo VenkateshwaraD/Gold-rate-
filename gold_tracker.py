@@ -15,6 +15,7 @@ Usage:
     python gold_tracker.py --history    # show saved rates
 """
 import argparse
+import json
 import re
 import sqlite3
 from datetime import datetime
@@ -114,6 +115,33 @@ def history(limit=30):
         print(f"{ts}  {metal:18} Rs {price:,.0f}  [{upd}]")
 
 
+def export_json():
+    """Write rates.json for the GitHub Pages site."""
+    con = init_db()
+    rows = con.execute(
+        "SELECT ts, metal, price, site_updated FROM rates ORDER BY ts"
+    ).fetchall()
+    con.close()
+    latest, prev = {}, {}
+    for ts, metal, price, upd in rows:
+        if metal in latest:
+            prev[metal] = latest[metal]["price"]
+        latest[metal] = {"price": price, "site_updated": upd}
+    for metal in latest:
+        latest[metal]["prev"] = prev.get(metal)
+    out = {
+        "checked": datetime.now().isoformat(timespec="seconds") + " (server time, UTC)",
+        "latest": latest,
+        "history": [
+            {"ts": ts, "metal": m, "price": pr, "site_updated": u}
+            for ts, m, pr, u in rows
+        ],
+    }
+    Path(__file__).with_name("rates.json").write_text(
+        json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8"
+    )
+
+
 def discover():
     text, api_hits = fetch_page()
     print("=== Visible page text (first 1500 chars) ===")
@@ -142,6 +170,7 @@ def main():
         if not rates:
             raise SystemExit("No rates found. Run with --discover and adjust ROWS.")
         save(rates, parse_updated(text))
+        export_json()
 
 
 if __name__ == "__main__":
