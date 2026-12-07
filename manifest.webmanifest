@@ -1,0 +1,15 @@
+{
+  "name": "Chennai Gold Rate",
+  "short_name": "Gold Rate",
+  "description": "Daily 22K/24K gold and silver per-gram rates in Chennai, with morning vs evening history.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#161310",
+  "theme_color": "#221d17",
+  "icons": [
+    {"src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23221d17'/><text x='50' y='50' font-size='70' text-anchor='middle' dominant-baseline='central'>%F0%9F%AA%99</text></svg>", "sizes": "any", "type": "image/svg+xml", "purpose": "any"},
+    {"src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23221d17'/><text x='50' y='50' font-size='54' text-anchor='middle' dominant-baseline='central'>%F0%9F%AA%99</text></svg>", "sizes": "any", "type": "image/svg+xml", "purpose": "maskable"}
+  ]
+}
