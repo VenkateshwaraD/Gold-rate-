@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write              # needed to commit the updated database
+  pages: write
 
 jobs:
   track:
@@ -33,3 +34,8 @@ jobs:
           git add gold_rates.db rates.json
           git diff --staged --quiet || git commit -m "Update gold rates"
           git push
+
+      - name: Rebuild Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST repos/${{ github.repository }}/pages/builds
