@@ -18,7 +18,7 @@ import argparse
 import json
 import re
 import sqlite3
-from datetime import datetime
+from datetime import datetime, timezone
 from pathlib import Path
 
 from playwright.sync_api import sync_playwright
@@ -87,15 +87,12 @@ def init_db():
 
 def save(rates, site_updated):
     con = init_db()
-    ts = datetime.now().isoformat(timespec="seconds")
+    ts = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%S")
     for metal, price in rates.items():
         prev = con.execute(
             "SELECT price, site_updated FROM rates WHERE metal=? ORDER BY ts DESC LIMIT 1",
             (metal,),
         ).fetchone()
-        if prev and prev[0] == price and prev[1] == site_updated:
-            print(f"{metal}: Rs {price:,.0f} (no change)")
-            continue
         con.execute("INSERT INTO rates VALUES (?,?,?,?)", (ts, metal, price, site_updated))
         change = f" ({price - prev[0]:+,.0f})" if prev else ""
         print(f"{metal}: Rs {price:,.0f}{change}")
@@ -130,7 +127,7 @@ def export_json():
     for metal in latest:
         latest[metal]["prev"] = prev.get(metal)
     out = {
-        "checked": datetime.now().isoformat(timespec="seconds") + " (server time, UTC)",
+        "checked": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "latest": latest,
         "history": [
             {"ts": ts, "metal": m, "price": pr, "site_updated": u}

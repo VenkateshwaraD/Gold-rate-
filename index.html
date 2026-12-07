@@ -5,11 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Saravana Elite Gold Rate Tracker</title>
 <style>
-:root{--bg:#faf6ee;--card:#fff;--text:#2a2118;--muted:#85796b;--gold:#b8860b;--up:#1b8a3b;--down:#c62828;--line:#eadfca}
-@media (prefers-color-scheme:dark){:root{--bg:#161310;--card:#221d17;--text:#f3ead9;--muted:#a09481;--gold:#f0c24b;--up:#4cc772;--down:#ff6b6b;--line:#3a3227}}
+:root{--bg:#faf6ee;--card:#fff;--text:#2a2118;--muted:#85796b;--gold:#b8860b;--up:#1b8a3b;--down:#c62828;--red:#d00000;--line:#eadfca}
+@media (prefers-color-scheme:dark){:root{--bg:#161310;--card:#221d17;--text:#f3ead9;--muted:#a09481;--gold:#f0c24b;--up:#4cc772;--down:#ff6b6b;--red:#ff4d4d;--line:#3a3227}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px;max-width:560px;margin-inline:auto}
 h1{font-size:18px;margin:4px 0 2px}
+.upd{color:var(--red);font-weight:700;font-size:15px;margin-top:4px}
 .sub{color:var(--muted);font-size:13px;margin-bottom:16px}
 .hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:12px}
 .hero .label{color:var(--muted);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
@@ -18,31 +19,41 @@ h1{font-size:18px;margin:4px 0 2px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
 .card .n{color:var(--muted);font-size:12px}.card .p{font-size:20px;font-weight:700;margin-top:2px}
-h2{font-size:15px;margin:18px 0 8px}
+.head{display:flex;justify-content:space-between;align-items:center;margin:18px 0 8px}
+h2{font-size:15px;margin:0}
+select{font:inherit;font-size:13px;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text)}
 .chartbox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
 svg{width:100%;height:auto;display:block}
 table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
-th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line)}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line)}
+th:first-child,td:first-child{text-align:left}
 th{color:var(--muted);font-weight:600;font-size:12px}
-td:last-child,th:last-child{text-align:right}
-.wrap{overflow-x:auto}
 .err{color:var(--down);padding:12px}
 </style>
 </head>
 <body>
 <h1>Saravana Elite Gold Rate</h1>
-<div class="sub" id="sub">Loading…</div>
+<div id="top"></div>
 <div id="app"></div>
 <script>
 const fmt = n => "₹" + Number(n).toLocaleString("en-IN", {maximumFractionDigits: 0});
 const MAIN = "Gold 22K (91.6%)";
+let DATA = null;
+
+function ist(ts) {
+  const dt = new Date(ts.slice(0, 19) + "Z");
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hour12: false
+  }).formatToParts(dt).map(x => [x.type, x.value]));
+  return {date: p.year + "-" + p.month + "-" + p.day, hour: parseInt(p.hour, 10) % 24, dt: dt};
+}
+const dayLabel = d => new Date(d + "T00:00:00Z").toLocaleDateString("en-IN", {day: "2-digit", month: "short", timeZone: "UTC"});
 
 function change(cur, prev) {
   if (prev == null) return '<span class="chg flat">First reading</span>';
   const d = cur - prev;
-  if (d === 0) return '<span class="chg flat">No change</span>';
-  const cls = d > 0 ? "up" : "down";
-  return '<span class="chg ' + cls + '">' + (d > 0 ? "▲ +" : "▼ −") + fmt(Math.abs(d)).replace("₹", "₹") + ' since last change</span>';
+  if (d === 0) return '<span class="chg flat">No change since previous reading</span>';
+  return '<span class="chg ' + (d > 0 ? "up" : "down") + '">' + (d > 0 ? "▲ +" : "▼ −") + fmt(Math.abs(d)) + ' since previous reading</span>';
 }
 
 function chart(points) {
@@ -61,45 +72,67 @@ function chart(points) {
     grid += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + yy + '" y2="' + yy + '" stroke="var(--line)"/>' +
             '<text x="' + (L - 6) + '" y="' + (yy + 4) + '" text-anchor="end" font-size="11" fill="var(--muted)">' + Math.round(v).toLocaleString("en-IN") + '</text>';
   }
-  const first = points[0].label, last = points[points.length - 1].label;
   const dots = points.map((p, i) => '<circle cx="' + x(i) + '" cy="' + y(p.price) + '" r="3" fill="var(--gold)"/>').join("");
   return '<svg viewBox="0 0 ' + W + ' ' + H + '">' + grid +
     '<path d="' + path + '" fill="none" stroke="var(--gold)" stroke-width="2.5"/>' + dots +
-    '<text x="' + L + '" y="' + (H - 8) + '" font-size="11" fill="var(--muted)">' + first + '</text>' +
-    '<text x="' + (W - R) + '" y="' + (H - 8) + '" text-anchor="end" font-size="11" fill="var(--muted)">' + last + '</text></svg>';
+    '<text x="' + L + '" y="' + (H - 8) + '" font-size="11" fill="var(--muted)">' + points[0].label + '</text>' +
+    '<text x="' + (W - R) + '" y="' + (H - 8) + '" text-anchor="end" font-size="11" fill="var(--muted)">' + points[points.length - 1].label + '</text></svg>';
+}
+
+// Morning = before 2 PM IST, evening = 2 PM IST onwards. Latest reading in each slot wins.
+function dailyRows(metal) {
+  const days = {};
+  DATA.history.filter(h => h.metal === metal).forEach(h => {
+    const s = ist(h.ts), slot = s.hour < 14 ? "am" : "pm";
+    (days[s.date] = days[s.date] || {})[slot] = h.price;
+  });
+  return Object.keys(days).sort().reverse().slice(0, 30).map(d => {
+    const a = days[d].am, b = days[d].pm;
+    let diff = "—";
+    if (a != null && b != null) {
+      const c = b - a;
+      diff = c === 0 ? '<span class="flat">0</span>' :
+        '<span class="' + (c > 0 ? "up" : "down") + '">' + (c > 0 ? "+" : "−") + Math.abs(c).toLocaleString("en-IN") + '</span>';
+    }
+    return '<tr><td>' + dayLabel(d) + '</td><td>' + (a != null ? fmt(a) : "—") + '</td><td>' + (b != null ? fmt(b) : "—") + '</td><td>' + diff + '</td></tr>';
+  }).join("");
+}
+
+function render(metal) {
+  const points = DATA.history.filter(h => h.metal === metal)
+    .map(h => ({price: h.price, label: dayLabel(ist(h.ts).date)}));
+  document.getElementById("detail").innerHTML =
+    '<div class="chartbox">' + chart(points) + '</div>' +
+    '<div class="head"><h2>Morning vs evening (per gram)</h2></div>' +
+    '<table><tr><th>Date</th><th>Morning</th><th>Evening</th><th>Change</th></tr>' + dailyRows(metal) + '</table>' +
+    '<div class="sub" style="margin-top:8px">Morning = before 2 PM IST · Evening = 2 PM IST onwards</div>';
 }
 
 fetch("rates.json?" + Date.now())
   .then(r => { if (!r.ok) throw new Error("rates.json not found yet"); return r.json(); })
   .then(d => {
+    DATA = d;
     const L = d.latest, m = L[MAIN];
     if (!m) throw new Error("No 22K rate saved yet");
-    document.getElementById("sub").textContent =
-      "Site updated: " + m.site_updated + " · Checked: " + d.checked;
+    const chk = ist(d.checked).dt.toLocaleString("en-IN", {timeZone: "Asia/Kolkata", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", hour12: true});
+    document.getElementById("top").innerHTML =
+      '<div class="upd">Site updated: ' + m.site_updated + '</div>' +
+      '<div class="sub">Last checked: ' + chk + ' IST</div>';
 
     let html = '<div class="hero"><div class="label">22K gold · per gram</div>' +
       '<div class="price">' + fmt(m.price) + '</div>' + change(m.price, m.prev) +
       '<div class="sub" style="margin:8px 0 0">1 sovereign (8 g): ' + fmt(m.price * 8) + '</div></div>';
-
     html += '<div class="grid">';
     Object.keys(L).filter(k => k !== MAIN).forEach(k => {
       html += '<div class="card"><div class="n">' + k + '</div><div class="p">' + fmt(L[k].price) + '</div></div>';
     });
-    html += '</div>';
-
-    const series = d.history.filter(h => h.metal === MAIN)
-      .map(h => ({price: h.price, label: (h.site_updated || h.ts).split(",")[0]}));
-    html += '<h2>22K price history</h2><div class="chartbox">' + chart(series) + '</div>';
-
-    const rows = d.history.filter(h => h.metal === MAIN).slice(-30).reverse();
-    html += '<h2>Recent readings (22K)</h2><div class="wrap"><table><tr><th>Site time</th><th>Price/g</th></tr>' +
-      rows.map(h => '<tr><td>' + (h.site_updated || h.ts) + '</td><td>' + fmt(h.price) + '</td></tr>').join("") +
-      '</table></div>';
-
+    html += '</div><div class="head"><h2>Price history</h2><select onchange="render(this.value)">' +
+      Object.keys(L).map(k => '<option' + (k === MAIN ? " selected" : "") + '>' + k + '</option>').join("") +
+      '</select></div><div id="detail"></div>';
     document.getElementById("app").innerHTML = html;
+    render(MAIN);
   })
   .catch(e => {
-    document.getElementById("sub").textContent = "";
     document.getElementById("app").innerHTML = '<div class="err">' + e.message +
       '. Run the "Track gold rate" workflow once, then refresh.</div>';
   });
