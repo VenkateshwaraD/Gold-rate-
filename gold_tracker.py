@@ -1,22 +1,18 @@
 """
-Saravana Elite gold rate tracker.
+Saravana Elite gold & silver rate tracker.
 
-The rates page is a JavaScript app, so a plain requests.get() sees an empty
-page. This script opens it in a headless browser (Playwright), reads the
-rendered text, pulls out the 24K / 22K / 18K per-gram rates and stores them
-in a local SQLite file.
+The rates page is a JavaScript app, so the script opens it in a headless
+browser (Playwright), reads the rendered text, and saves the per-gram rates
+to a local SQLite file.
 
 Setup:
     pip install playwright
     playwright install chromium
 
 Usage:
-    python gold_tracker.py --discover   # look at what the page returns (run this first)
-    python gold_tracker.py              # fetch and save today's rates
+    python gold_tracker.py --discover   # show what the page returns
+    python gold_tracker.py              # fetch and save rates
     python gold_tracker.py --history    # show saved rates
-
-Schedule it (Linux/Mac cron, every 2 hours):
-    0 */2 * * * cd /path/to/folder && python gold_tracker.py
 """
 import argparse
 import re
@@ -28,7 +24,15 @@ from playwright.sync_api import sync_playwright
 
 URL = "https://saravanaelite.com/#/gold-rates"
 DB_PATH = Path(__file__).with_name("gold_rates.db")
-KARATS = ("24", "22", "18")
+
+# The site lists metals by purity, not karat.
+ROWS = {
+    "Gold 18K (75%)": r"GOLD\s*75(?:\.0)?\s*%\s*Purity",
+    "Gold 22K (91.6%)": r"GOLD\s*91\.6\s*%\s*Purity",
+    "Gold 24K (100%)": r"GOLD\s*100\s*%\s*Purity",
+    "Silver 91.6%": r"SILVER\s*91\.6\s*%\s*Purity",
+    "Silver 100%": r"SILVER\s*100\s*%\s*Purity",
+}
 
 
 def fetch_page():
@@ -47,70 +51,79 @@ def fetch_page():
 
         page.on("response", on_response)
         page.goto(URL, wait_until="networkidle")
-        page.wait_for_timeout(2000)  # let the app finish drawing
+        try:
+            page.wait_for_selector("text=Purity", timeout=15000)
+        except Exception:
+            pass
+        page.wait_for_timeout(1500)
         text = page.inner_text("body")
         browser.close()
     return text, api_hits
 
 
 def parse_rates(text):
-    """Find '22K ... 11,490' style numbers. Adjust the regex if the layout differs."""
     rates = {}
-    for k in KARATS:
-        pattern = rf"{k}\s*(?:K|KT|Karat|Carat)\b[^\d]*?([\d,]{{4,}}(?:\.\d+)?)"
-        m = re.search(pattern, text, re.I)
+    for name, label in ROWS.items():
+        m = re.search(label + r"\s*₹?\s*([\d,]+(?:\.\d+)?)", text, re.I)
         if m:
-            rates[f"{k}K"] = float(m.group(1).replace(",", ""))
+            rates[name] = float(m.group(1).replace(",", ""))
     return rates
+
+
+def parse_updated(text):
+    m = re.search(r"Last updated\s*([^\n]+)", text, re.I)
+    return m.group(1).strip() if m else ""
 
 
 def init_db():
     con = sqlite3.connect(DB_PATH)
     con.execute(
         """CREATE TABLE IF NOT EXISTS rates (
-               ts TEXT, karat TEXT, price REAL)"""
+               ts TEXT, metal TEXT, price REAL, site_updated TEXT)"""
     )
     return con
 
 
-def save(rates):
+def save(rates, site_updated):
     con = init_db()
     ts = datetime.now().isoformat(timespec="seconds")
-    for karat, price in rates.items():
+    for metal, price in rates.items():
         prev = con.execute(
-            "SELECT price FROM rates WHERE karat=? ORDER BY ts DESC LIMIT 1",
-            (karat,),
+            "SELECT price, site_updated FROM rates WHERE metal=? ORDER BY ts DESC LIMIT 1",
+            (metal,),
         ).fetchone()
-        con.execute("INSERT INTO rates VALUES (?,?,?)", (ts, karat, price))
+        if prev and prev[0] == price and prev[1] == site_updated:
+            print(f"{metal}: Rs {price:,.0f} (no change)")
+            continue
+        con.execute("INSERT INTO rates VALUES (?,?,?,?)", (ts, metal, price, site_updated))
         change = f" ({price - prev[0]:+,.0f})" if prev else ""
-        print(f"{karat}: Rs {price:,.0f}{change}")
+        print(f"{metal}: Rs {price:,.0f}{change}")
     con.commit()
     con.close()
+    print("Site last updated:", site_updated)
 
 
 def history(limit=30):
     con = init_db()
     rows = con.execute(
-        "SELECT ts, karat, price FROM rates ORDER BY ts DESC LIMIT ?", (limit,)
+        "SELECT ts, metal, price, site_updated FROM rates ORDER BY ts DESC LIMIT ?",
+        (limit,),
     ).fetchall()
     con.close()
-    for ts, karat, price in rows:
-        print(f"{ts}  {karat}  Rs {price:,.0f}")
+    for ts, metal, price, upd in rows:
+        print(f"{ts}  {metal:18} Rs {price:,.0f}  [{upd}]")
 
 
 def discover():
     text, api_hits = fetch_page()
     print("=== Visible page text (first 1500 chars) ===")
-    print(text[:1500] or "(empty - page may need a longer wait or blocks headless browsers)")
+    print(text[:1500] or "(empty)")
     print("\n=== JSON responses the page loaded ===")
     for url, data in api_hits:
         print(url)
         print("   ", str(data)[:300])
     print("\nParsed rates:", parse_rates(text))
-    print(
-        "\nTip: if you see the gold rate in one of the JSON URLs above, you can "
-        "call that URL directly with requests and skip the browser."
-    )
+    print("Last updated:", parse_updated(text))
 
 
 def main():
@@ -127,8 +140,8 @@ def main():
         text, _ = fetch_page()
         rates = parse_rates(text)
         if not rates:
-            raise SystemExit("No rates found. Run with --discover and adjust parse_rates().")
-        save(rates)
+            raise SystemExit("No rates found. Run with --discover and adjust ROWS.")
+        save(rates, parse_updated(text))
 
 
 if __name__ == "__main__":
