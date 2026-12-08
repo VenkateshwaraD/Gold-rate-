@@ -2,8 +2,16 @@ name: Track gold rate
 
 on:
   schedule:
-    - cron: "30 4 * * *"
-    - cron: "40 11 * * *" # UTC -> 10:00 AM and 10 IST
+    - cron: "40 9 * * *"    # 9:40 AM IST (morning)
+      timezone: "Asia/Kolkata"
+    - cron: "0 10 * * *"    # 10:00 AM IST (morning)
+      timezone: "Asia/Kolkata"
+    - cron: "30 11 * * *"   # 11:30 AM IST (confirm the morning value / catch-up if needed)
+      timezone: "Asia/Kolkata"
+    - cron: "10 17 * * *"   # 05:10 PM IST (evening)
+      timezone: "Asia/Kolkata"
+    - cron: "30 17 * * *"   # 05:30 PM IST (confirm the evening value)
+      timezone: "Asia/Kolkata"
   workflow_dispatch:           # lets you run it manually from the Actions tab
 
 permissions:
