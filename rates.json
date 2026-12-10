@@ -1,29 +1,29 @@
 {
- "checked": "2026-12-09T13:32:34Z",
+ "checked": "2026-12-10T05:48:45Z",
  "latest": {
   "Gold 18K (75%)": {
-   "price": 9825.0,
-   "site_updated": "09 Dec 2026, 10:21 AM",
+   "price": 9835.0,
+   "site_updated": "10 Dec 2026, 09:53 AM",
    "prev": 9825.0
   },
   "Gold 22K (91.6%)": {
-   "price": 12010.0,
-   "site_updated": "09 Dec 2026, 10:21 AM",
+   "price": 12025.0,
+   "site_updated": "10 Dec 2026, 09:53 AM",
    "prev": 12010.0
   },
   "Gold 24K (100%)": {
-   "price": 13111.0,
-   "site_updated": "09 Dec 2026, 10:21 AM",
+   "price": 13127.0,
+   "site_updated": "10 Dec 2026, 09:53 AM",
    "prev": 13111.0
   },
   "Silver 91.6%": {
-   "price": 160.0,
-   "site_updated": "09 Dec 2026, 10:21 AM",
+   "price": 165.0,
+   "site_updated": "10 Dec 2026, 09:53 AM",
    "prev": 160.0
   },
   "Silver 100%": {
-   "price": 160.0,
-   "site_updated": "09 Dec 2026, 10:21 AM",
+   "price": 165.0,
+   "site_updated": "10 Dec 2026, 09:53 AM",
    "prev": 160.0
   }
  },
@@ -327,6 +327,36 @@
    "metal": "Silver 100%",
    "price": 160.0,
    "site_updated": "09 Dec 2026, 10:21 AM"
+  },
+  {
+   "ts": "2026-12-10T05:48:45",
+   "metal": "Gold 18K (75%)",
+   "price": 9835.0,
+   "site_updated": "10 Dec 2026, 09:53 AM"
+  },
+  {
+   "ts": "2026-12-10T05:48:45",
+   "metal": "Gold 22K (91.6%)",
+   "price": 12025.0,
+   "site_updated": "10 Dec 2026, 09:53 AM"
+  },
+  {
+   "ts": "2026-12-10T05:48:45",
+   "metal": "Gold 24K (100%)",
+   "price": 13127.0,
+   "site_updated": "10 Dec 2026, 09:53 AM"
+  },
+  {
+   "ts": "2026-12-10T05:48:45",
+   "metal": "Silver 91.6%",
+   "price": 165.0,
+   "site_updated": "10 Dec 2026, 09:53 AM"
+  },
+  {
+   "ts": "2026-12-10T05:48:45",
+   "metal": "Silver 100%",
+   "price": 165.0,
+   "site_updated": "10 Dec 2026, 09:53 AM"
   }
  ]
 }
