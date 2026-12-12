@@ -6,9 +6,9 @@ on:
       timezone: "Asia/Kolkata"
     - cron: "30 10 * * *"   # 10:30 AM IST (confirm the morning value / catch-up if the shop posts late)
       timezone: "Asia/Kolkata"
-    - cron: "0 12 * * *"    # 02:00 PM IST (intra-day "live rate" changes)
+    - cron: "0 14 * * *"    # 02:00 PM IST (intra-day "live rate" changes)
       timezone: "Asia/Kolkata"
-    - cron: "0 15 * * *"    # 03:00 PM IST (intra-day)
+    - cron: "15 15 * * *"    # 03:00 PM IST (intra-day)
       timezone: "Asia/Kolkata"
     - cron: "10 17 * * *"   # 05:10 PM IST (evening)
       timezone: "Asia/Kolkata"
