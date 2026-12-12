@@ -5,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chennai Gold Rate Tracker</title>
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text x='50' y='50' font-size='88' text-anchor='middle'
-    dominant-baseline='central'>%F0%9F%AA%99</text></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text x='50' y='50' font-size='88' text-anchor='middle' dominant-baseline='central'>%F0%9F%AA%99</text></svg>">
 <meta name="theme-color" content="#faf6ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#161310" media="(prefers-color-scheme: dark)">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -14,13 +13,10 @@
 <meta name="apple-mobile-web-app-title" content="Gold Rate">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
-:root{--bg:#faf6ee;--card:#fff;--text:#2a2118;--muted:#6b5f52;--gold:#b8860b;--up:#1b8a3b;--down:#c62828;--red:#d00000;--amber:#c77700;--line:#eadfca;--low:#1565c0;
-  --lowbg:#e3f0ff}
-@media (prefers-color-scheme:dark){:root{--bg:#161310;--card:#221d17;--text:#f3ead9;--muted:#b3a691;--gold:#f0c24b;--up:#4cc772;--down:#ff6b6b;--red:#ff4d4d;
-  --amber:#ffb84d;--line:#3a3227;--low:#64b5f6;--lowbg:#13263b}}
+:root{--bg:#faf6ee;--card:#fff;--text:#2a2118;--muted:#6b5f52;--gold:#b8860b;--up:#1b8a3b;--down:#c62828;--red:#d00000;--amber:#c77700;--line:#eadfca;--low:#1565c0;--lowbg:#e3f0ff}
+@media (prefers-color-scheme:dark){:root{--bg:#161310;--card:#221d17;--text:#f3ead9;--muted:#b3a691;--gold:#f0c24b;--up:#4cc772;--down:#ff6b6b;--red:#ff4d4d;--amber:#ffb84d;--line:#3a3227;--low:#64b5f6;--lowbg:#13263b}}
 *{box-sizing:border-box}
-body{margin:0 auto;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%;
-max-width:560px;
+body{margin:0 auto;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%;max-width:560px;
   padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 header{display:flex;align-items:center;gap:10px;margin:4px 0 6px}
@@ -34,8 +30,7 @@ h2{font-size:15px;margin:0}
 .pothys{color:var(--muted);font-size:13px;font-weight:600}.pothys:empty{display:none}
 .status{display:flex;align-items:center;gap:8px;font-size:14px;margin:6px 0 2px}
 .dot{width:8px;height:8px;border-radius:50%;background:var(--up);flex:none}.dot.warnd{background:var(--amber)}
-.refresh{margin-left:auto;font:inherit;font-size:18px;line-height:1;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);
-  cursor:pointer}
+.refresh{margin-left:auto;font:inherit;font-size:18px;line-height:1;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
 .alert{color:var(--red);font-weight:700;font-size:15px;margin-top:6px}
 .warn{color:var(--down);font-weight:600;font-size:13px;margin-top:6px}
 #top{margin-bottom:14px}
@@ -105,8 +100,7 @@ th{color:var(--muted);font-weight:600;font-size:12px}
 .info{position:relative}
 .info summary{list-style:none;cursor:pointer;color:var(--muted);font-size:16px;width:28px;text-align:center}
 .info summary::-webkit-details-marker{display:none}
-.tip{position:absolute;right:0;top:26px;width:240px;z-index:2;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12px;color:var(--muted);
-  box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.tip{position:absolute;right:0;top:26px;width:240px;z-index:2;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12px;color:var(--muted);box-shadow:0 4px 14px rgba(0,0,0,.12)}
 .legend{margin-top:8px}
 .err{color:var(--down);padding:12px}
 .low{color:var(--low);font-weight:700}
@@ -228,8 +222,7 @@ function ist(ts) {
   return {date: p.year + "-" + p.month + "-" + p.day, hour: parseInt(p.hour, 10) % 24, t: dt.getTime()};
 }
 const todayIst = () => ist(new Date().toISOString());
-const istStamp = ts => new Date(ist(ts).t).toLocaleString("en-IN", {timeZone: "Asia/Kolkata", day: "2-digit", month: "short",
- hour: "2-digit", minute: "2-digit", hour12: true});
+const istStamp = ts => new Date(ist(ts).t).toLocaleString("en-IN", {timeZone: "Asia/Kolkata", day: "2-digit", month: "short",hour: "2-digit", minute: "2-digit", hour12: true});
 
 // When the shop posted the rate (IST). Falls back to when the tracker saw it.
 function when(h) {
@@ -240,8 +233,7 @@ function when(h) {
 // "07 Dec" this year, "07 Dec 25" for other years.
 function dayLabel(d) {
   const sameYear = d.slice(0, 4) === todayIst().date.slice(0, 4);
-  return new Date(d + "T00:00:00Z").toLocaleDateString("en-IN", Object.assign({day: "2-digit", month: "short",
-    timeZone: "UTC"}, sameYear ? {} : {year: "2-digit"}));
+  return new Date(d + "T00:00:00Z").toLocaleDateString("en-IN", Object.assign({day: "2-digit", month: "short",timeZone: "UTC"}, sameYear ? {} : {year: "2-digit"}));
 }
 const addDays = (d, n) => new Date(Date.parse(d + "T00:00:00Z") + n * DAY_MS).toISOString().slice(0, 10);
 
@@ -259,8 +251,7 @@ function change(cur, prev) {
   if (prev == null) return "";
   const d = round2(cur - prev);
   if (d === 0) return '<span class="chg flat">No change since last update</span>';
-  return '<span class="chg ' + (d > 0 ? "up" : "down") + '">' + (d > 0 ? "▲ +" : "▼ −") + fmt(Math.abs(d)) +
-    ' since last update</span>';
+  return '<span class="chg ' + (d > 0 ? "up" : "down") + '">' + (d > 0 ? "▲ +" : "▼ −") + fmt(Math.abs(d)) +' since last update</span>';
 }
 
 function delta(cur, prev) {
@@ -356,14 +347,10 @@ function calculator() {
     .map(metal => '<option value="' + esc(metal) + '"' + (metal === MAIN ? " selected" : "") + '>' +
       esc(parts(metal).tab) + ' · ' + fmt(DATA.latest[metal].price) + '/g</option>').join("");
   return '<section class="calculator" aria-labelledby="calculator-title"><div class="calculator-head"><h2 id="calculator-title">Calculator</h2>' +
-    '<label class="calculator-rate" for="calc-metal">Rate<select id="calc-metal" onchange="updateCalculator()" aria-label="Calculator metal and purity">'
-      + options + '</select></label></div><div class="calculator-fields">' +
-    '<label class="calculator-field">Weight (gm)<input id="calc-weight" type="text" inputmode="decimal" autocomplete="off" value="'
-      + CALCULATOR_DEFAULT_WEIGHT + '" onkeydown="calculatorKeydown(event)" oninput="sanitizeCalculatorInput(this)" onblur="finishCalculatorInput(this)"></label>' +
-    '<label class="calculator-field">Making (%)<input id="calc-making" type="text" inputmode="decimal" autocomplete="off" value="'
-      + CALCULATOR_DEFAULT_MAKING + '" onkeydown="calculatorKeydown(event)" oninput="sanitizeCalculatorInput(this)"></label>' +
-    '<label class="calculator-field">GST<select id="calc-gst" onchange="updateCalculator()"><option value="incl" selected>Incl. '
-      + gstPercent + '%</option><option value="excl">Excl. GST</option></select></label></div>' +
+    '<label class="calculator-rate" for="calc-metal">Rate<select id="calc-metal" onchange="updateCalculator()" aria-label="Calculator metal and purity">'+ options + '</select></label></div><div class="calculator-fields">' +
+    '<label class="calculator-field">Weight (gm)<input id="calc-weight" type="text" inputmode="decimal" autocomplete="off" value="' + CALCULATOR_DEFAULT_WEIGHT + '" onkeydown="calculatorKeydown(event)" oninput="sanitizeCalculatorInput(this)" onblur="finishCalculatorInput(this)"></label>' +
+    '<label class="calculator-field">Making (%)<input id="calc-making" type="text" inputmode="decimal" autocomplete="off" value="' + CALCULATOR_DEFAULT_MAKING + '" onkeydown="calculatorKeydown(event)" oninput="sanitizeCalculatorInput(this)"></label>' +
+    '<label class="calculator-field">GST<select id="calc-gst" onchange="updateCalculator()"><option value="incl" selected>Incl. ' + gstPercent + '%</option><option value="excl">Excl. GST</option></select></label></div>' +
     '<div class="calculator-results" aria-live="polite"><div class="calculator-breakdown">' +
     '<div><span>Base value</span><strong id="calc-base">—</strong></div><div><span>Making charges</span><strong id="calc-making-amount">—</strong></div>' +
     '<div><span id="calc-gst-label">GST (' + gstPercent + '%)</span><strong id="calc-gst-amount">—</strong></div></div>' +
@@ -438,8 +425,7 @@ function chartGrid(g, metal) {
       '<text x="' + (g.L - 7) + '" y="' + (yy + 3) + '" text-anchor="end" font-size="' + g.fs + '" fill="var(--muted)">' + fmt(round2(value)) + '</text>';
   }
   const limit = thresholdFor(metal);
-  if (limit != null && limit > g.min && limit < g.max) html += '<line x1="' + g.L + '" x2="' + (g.W - g.R) + '" y1="' + g.y(limit) + '" y2="' + g.y(limit) +
-    '" stroke="var(--low)" stroke-dasharray="5 4"/>';
+  if (limit != null && limit > g.min && limit < g.max) html += '<line x1="' + g.L + '" x2="' + (g.W - g.R) + '" y1="' + g.y(limit) + '" y2="' + g.y(limit) +'" stroke="var(--low)" stroke-dasharray="5 4"/>';
   return html;
 }
 
@@ -449,8 +435,7 @@ function chart(points, metal) {
     ' L' + g.x(points[0], 0).toFixed(1) + ' ' + bottom + ' Z';
   const dots = points.map((p, i) => isLow(metal, p.price) ? '<circle cx="' + g.x(p, i) + '" cy="' + g.y(p.price) + '" r="4" fill="var(--low)"/>' : "").join("");
   return '<svg viewBox="0 0 ' + g.W + ' ' + g.H + '" role="img" aria-label="Price trend from ' + points[0].label + ' to ' + last.label + '">' +
-    '<defs><linearGradient id="trend-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="var(--gold)" stop-opacity=".22"/><stop offset="100%"
-      stop-color="var(--gold)" stop-opacity=".015"/></linearGradient></defs>' +
+    '<defs><linearGradient id="trend-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="var(--gold)" stop-opacity=".22"/><stop offset="100%" stop-color="var(--gold)" stop-opacity=".015"/></linearGradient></defs>' +
     chartGrid(g, metal) + '<path class="chart-area" d="' + area + '"/><path class="chart-line" d="' + g.path + '"/>' + dots +
     '<line class="chart-guide" x1="' + lastX + '" x2="' + lastX + '" y1="' + g.T + '" y2="' + bottom + '"/>' +
     '<circle class="chart-end" cx="' + lastX + '" cy="' + g.y(last.price) + '" r="4"/>' +
