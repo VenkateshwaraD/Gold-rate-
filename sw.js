@@ -1,6 +1,6 @@
 // Network-first: always try for fresh rates; fall back to the last saved copy when offline.
-const CACHE = "gold-rate-v2";
-const SHELL = ["./", "index.html", "manifest.webmanifest"];
+const CACHE = "gold-rate-v3";
+const SHELL = ["./", "index.html", "manifest.webmanifest", "thresholds.json"];
 
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));
