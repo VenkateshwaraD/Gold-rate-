@@ -62,11 +62,11 @@ def load_thresholds() -> dict[str, float]:
     if not isinstance(limits, dict):
         raise ValueError("thresholds.json must contain a low_price object")
     gst_percent = config.get("gst_rate_percent")
-    if isinstance(gst_percent, bool) or not isinstance(gst_percent, (int, float)) or not math.isfinite(gst_percent) or gst_percent < 0:
+    if isinstance(gst_percent, bool) or not isinstance(gst_percent, (int, float)) or not math.isfinite(gst_percent) or not 0 <= gst_percent <= 100:
         raise ValueError("thresholds.json has an invalid gst_rate_percent")
     thresholds = {}
     for metal, price in limits.items():
-        if metal not in ROWS or isinstance(price, bool) or not isinstance(price, (int, float)) or not math.isfinite(price) or price <= 0:
+        if metal not in ROWS or isinstance(price, bool) or not isinstance(price, (int, float)) or not math.isfinite(price) or price < 0:
             raise ValueError("thresholds.json has an invalid low_price entry")
         thresholds[metal] = float(price)
     return thresholds
