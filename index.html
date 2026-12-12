@@ -2,139 +2,645 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Saravana Elite Gold Rate Tracker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chennai Gold Rate Tracker</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text x='50' y='50' font-size='88' text-anchor='middle'
+    dominant-baseline='central'>%F0%9F%AA%99</text></svg>">
+<meta name="theme-color" content="#faf6ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#161310" media="(prefers-color-scheme: dark)">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gold Rate">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <style>
-:root{--bg:#faf6ee;--card:#fff;--text:#2a2118;--muted:#85796b;--gold:#b8860b;--up:#1b8a3b;--down:#c62828;--red:#d00000;--line:#eadfca}
-@media (prefers-color-scheme:dark){:root{--bg:#161310;--card:#221d17;--text:#f3ead9;--muted:#a09481;--gold:#f0c24b;--up:#4cc772;--down:#ff6b6b;--red:#ff4d4d;--line:#3a3227}}
+:root{--bg:#faf6ee;--card:#fff;--text:#2a2118;--muted:#6b5f52;--gold:#b8860b;--up:#1b8a3b;--down:#c62828;--red:#d00000;--amber:#c77700;--line:#eadfca;--low:#1565c0;
+  --lowbg:#e3f0ff}
+@media (prefers-color-scheme:dark){:root{--bg:#161310;--card:#221d17;--text:#f3ead9;--muted:#b3a691;--gold:#f0c24b;--up:#4cc772;--down:#ff6b6b;--red:#ff4d4d;
+  --amber:#ffb84d;--line:#3a3227;--low:#64b5f6;--lowbg:#13263b}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:16px;max-width:560px;margin-inline:auto}
-h1{font-size:18px;margin:4px 0 2px}
-.upd{color:var(--red);font-weight:700;font-size:15px;margin-top:4px}
-.sub{color:var(--muted);font-size:13px;margin-bottom:16px}
-.hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:12px}
-.hero .label{color:var(--muted);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
-.hero .price{font-size:40px;font-weight:700;color:var(--gold);margin:4px 0}
-.chg{font-size:14px;font-weight:600}.up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--muted)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
-.card .n{color:var(--muted);font-size:12px}.card .p{font-size:20px;font-weight:700;margin-top:2px}
-.head{display:flex;justify-content:space-between;align-items:center;margin:18px 0 8px}
+body{margin:0 auto;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%;
+max-width:560px;
+  padding:max(16px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+header{display:flex;align-items:center;gap:10px;margin:4px 0 6px}
+.logo{font-size:34px;line-height:1}
+h1{font-size:22px;margin:0;line-height:1.1}
+.date{color:var(--muted);font-size:13px}
 h2{font-size:15px;margin:0}
-select{font:inherit;font-size:13px;padding:4px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text)}
-.chartbox{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.unit{color:var(--muted);font-weight:400;font-size:13px}
+.sub{color:var(--muted);font-size:13px}
+.na{color:var(--muted);font-size:12px}
+.pothys{color:var(--muted);font-size:13px;font-weight:600}.pothys:empty{display:none}
+.status{display:flex;align-items:center;gap:8px;font-size:14px;margin:6px 0 2px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--up);flex:none}.dot.warnd{background:var(--amber)}
+.refresh{margin-left:auto;font:inherit;font-size:18px;line-height:1;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--text);
+  cursor:pointer}
+.alert{color:var(--red);font-weight:700;font-size:15px;margin-top:6px}
+.warn{color:var(--down);font-weight:600;font-size:13px;margin-top:6px}
+#top{margin-bottom:14px}
+.hero{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:12px}
+.hero-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px}
+.kt b{font-size:15px}.kt span{color:var(--muted);font-size:13px}
+.hero .price{font-size:42px;font-weight:700;color:var(--gold);margin:2px 0;line-height:1.1}
+.sov{text-align:right}.sovp{font-size:22px;font-weight:700}
+.chg{font-size:14px;font-weight:600}.up{color:var(--up)}.down{color:var(--down)}.flat{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;margin-bottom:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.card .n b{font-size:15px}.card .n span{color:var(--muted);font-size:12px;display:block}
+.card .p{font-size:20px;font-weight:700;margin:4px 0 2px}
+.d{font-size:12px;font-weight:600}
+.calculator{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px}
+.calculator-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:14px}
+.calculator-head h2{font-size:17px}
+.calculator-rate{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--muted);white-space:nowrap}
+.calculator-rate select{max-width:260px;height:38px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--text);font:inherit;padding:0 9px}
+.calculator-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.calculator-field{display:flex;flex-direction:column;gap:6px;min-width:0;font-size:13px;font-weight:600}
+.calculator-field input,.calculator-field select{width:100%;height:44px;border:1px solid var(--line);border-radius:9px;background:var(--bg);color:var(--text);font:inherit;padding:0 11px}
+.calculator-results{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(150px,.8fr);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.calculator-breakdown{padding:8px 14px}
+.calculator-breakdown>div{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+.calculator-breakdown>div:last-child{border-bottom:0}
+.calculator-breakdown strong{white-space:nowrap}
+.calculator-total{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;padding:16px 10px;background:var(--bg);text-align:center}
+.calculator-total span{font-size:14px;color:var(--muted)}
+.calculator-total strong{max-width:100%;font-size:clamp(15px,2vw,27px);line-height:1.2;color:var(--up);overflow-wrap:anywhere}
+.calculator-total small{font-size:11px;color:var(--muted)}
+.calculator-error{color:var(--down);font-size:12px;margin:8px 0 0}
+.calculator-error:empty{display:none}
+.calculator-note{font-size:11px;color:var(--muted);margin:9px 0 0}
+.head{display:flex;justify-content:space-between;align-items:center;margin:18px 0 8px}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:10px;padding-bottom:2px}
+.tab{font:inherit;font-size:13px;font-weight:600;white-space:nowrap;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
+.tab.on{background:var(--gold);border-color:var(--gold);color:#fff}
+.trend{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.trend-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.trend-title{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700}
+.trend-title:before{content:"";width:9px;height:9px;background:var(--gold);border-radius:50%;box-shadow:0 0 0 4px var(--line)}
+.trend-controls{display:flex;align-items:center;gap:8px}
+.range-tabs{display:flex;gap:3px;padding:3px;border:1px solid var(--line);border-radius:9px;background:var(--bg)}
+.range-tab{font:inherit;font-size:11px;font-weight:700;padding:5px 8px;border:0;border-radius:6px;background:transparent;color:var(--muted);cursor:pointer}
+.range-tab.on{background:var(--gold);color:#fff}
+.trend-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px 8px;border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
+.trend-metrics.sparse{grid-template-columns:repeat(2,minmax(0,1fr))}
+.trend-metric{min-width:0}
+.trend-metric label{display:block;font-size:9px;letter-spacing:.06em;font-weight:700;color:var(--muted);margin-bottom:3px}
+.trend-metric b{font-size:12px;white-space:nowrap}
+.trend-metric small{font-size:9px;color:var(--muted)}
+.trend-chart{margin-top:2px}
+.trend-note{padding:14px;color:var(--muted);font-size:12px}
+.trend-foot{font-size:10px;color:var(--muted);padding:0 4px 4px}
+.chart-grid{stroke:var(--line);stroke-dasharray:3 4;opacity:.8}
+.chart-area{fill:url(#trend-fill)}
+.chart-line{fill:none;stroke:var(--gold);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.chart-end{fill:var(--gold);stroke:var(--card);stroke-width:2}
+.chart-guide{stroke:var(--gold);stroke-dasharray:2 4;opacity:.5}
+.trend-metric .up,.trend-metric .down{font-size:11px}
 svg{width:100%;height:auto;display:block}
 table{width:100%;border-collapse:collapse;font-size:13px;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line)}
 th:first-child,td:first-child{text-align:left}
 th{color:var(--muted);font-weight:600;font-size:12px}
+.info{position:relative}
+.info summary{list-style:none;cursor:pointer;color:var(--muted);font-size:16px;width:28px;text-align:center}
+.info summary::-webkit-details-marker{display:none}
+.tip{position:absolute;right:0;top:26px;width:240px;z-index:2;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;font-size:12px;color:var(--muted);
+  box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.legend{margin-top:8px}
 .err{color:var(--down);padding:12px}
+.low{color:var(--low);font-weight:700}
+.hero.lowhero{border:2px solid var(--low)}.hero .price.low{color:var(--low)}
+.lowbadge{display:inline-block;background:var(--lowbg);color:var(--low);font-weight:700;font-size:12px;padding:3px 8px;border-radius:999px;margin-bottom:6px}
+td.lowcell{background:var(--lowbg)}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--lowbg);border:1px solid var(--low);vertical-align:-1px}
+footer{color:var(--muted);font-size:12px;text-align:center;margin:28px 0 8px;padding-top:12px;border-top:1px solid var(--line);line-height:1.7}
+/* —— Phone: small screens —— */
+@media (max-width:400px){
+  body{padding-left:max(12px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}
+  h1{font-size:20px}
+  .hero{padding:14px}
+  .hero .price{font-size:36px}
+  .sov{text-align:left}.sovp{font-size:20px}
+  th,td{padding:7px 6px}
+  .card{padding:10px}.card .p{font-size:18px}
+  .trend{padding:10px}
+  .range-tab{padding:6px 9px}
+  .trend-metrics{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:10px}
+}
+@media (max-width:520px){
+  .trend-head{align-items:flex-start;flex-direction:column;gap:8px}
+  .trend-controls{width:100%;justify-content:space-between}
+  .calculator-fields{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .calculator-field:last-child{grid-column:1/-1}
+  .calculator-results{grid-template-columns:1fr}
+  .calculator-total{padding:13px}
+  .calculator-head{align-items:flex-start;flex-direction:column}
+  .calculator-rate select{max-width:100%}
+}
+/* —— Touch screens: finger-sized targets —— */
+@media (pointer:coarse){
+  .tab{padding:9px 14px}
+  .refresh{width:40px;height:40px}
+  .info summary{width:36px;line-height:32px}
+}
+/* —— Mouse / trackpad: hover feedback —— */
+@media (hover:hover){
+  .tab:hover,.refresh:hover{border-color:var(--gold)}
+  tr:hover td:not(.lowcell){background:var(--bg)}
+}
+/* —— Tablet —— */
+@media (min-width:600px){
+  body{max-width:680px}
+}
+/* —— Desktop: two columns, price column stays in view —— */
+@media (min-width:900px){
+  body{max-width:1080px}
+  .logo{font-size:42px}
+  h1{font-size:26px}
+  #app.ready{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:start}
+  .col-b>.head:first-child{margin-top:0}
+  .hero{padding:22px}
+  .hero .price{font-size:52px}
+  .tip{width:280px}
+}
+@media (min-width:900px) and (min-height:820px){
+  .col-a{position:sticky;top:16px}
+}
 </style>
 </head>
 <body>
-<h1>Saravana Elite Gold Rate</h1>
+<header>
+  <span class="logo" aria-hidden="true">🪙</span>
+  <div><h1>Chennai Gold Rate</h1><div class="date" id="today"></div></div>
+</header>
 <div id="top"></div>
 <div id="app"></div>
+<footer>
+  <div>Source: Saravana Elite · Indicative rates; GST &amp; making charges extra</div>
+  <div>Site designed by Venkateshwara Doijode</div>
+</footer>
 <script>
-const fmt = n => "₹" + Number(n).toLocaleString("en-IN", {maximumFractionDigits: 0});
 const MAIN = "Gold 22K (91.6%)";
-let DATA = null;
+const ORDER = ["Gold 22K (91.6%)", "Gold 24K (100%)", "Gold 18K (75%)", "Silver 91.6%", "Silver 100%"];
+const SILVER = ["Silver 91.6%", "Silver 100%"];
+const EVENING_HOUR = 14;          // morning = before 2 PM IST, evening = 2 PM onwards
+const STALE_HOURS = 20;           // longer than the overnight gap between runs (5:30 PM -> 10 AM IST)
+const USUAL_UPDATE_HOUR = 11;     // the shop usually posts around 10 AM IST; before 11 we say so
+const TABLE_DAYS = 8;
+const DAY_MS = 86400000;
+const TREND_RANGES = [{days: 1, label: "1D"}, {days: 7, label: "7D"}, {days: 30, label: "30D"}, {days: 365, label: "1Y"}];
+const CALCULATOR_DEFAULT_WEIGHT = 8;
+const CALCULATOR_DEFAULT_MAKING = 1;
+const CALCULATOR_WEIGHT_DECIMAL_PLACES = 4;
+const CALCULATOR_MAKING_DECIMAL_PLACES = 2;
+const CALCULATOR_MAX_WEIGHT = 999999.9999;
+const CALCULATOR_MAX_MAKING_PERCENT = 99;
+let DATA = null, THRESHOLDS = null, CURRENT = null, RANGE_DAYS = 30;
+
+// Phones get a narrower chart drawing with bigger labels so text stays readable when scaled down.
+const PHONE_MQ = typeof window !== "undefined" && window.matchMedia ? window.matchMedia("(max-width: 599px)") : null;
+const isPhone = () => !!(PHONE_MQ && PHONE_MQ.matches);
+if (PHONE_MQ && PHONE_MQ.addEventListener) PHONE_MQ.addEventListener("change", () => { if (CURRENT) render(CURRENT); });
+
+const thresholdFor = metal => THRESHOLDS?.low_price?.[metal] ?? null;
+const isLow = (metal, price) => thresholdFor(metal) != null && price != null && price < thresholdFor(metal);
+
+function validSettings(config) {
+  const limits = config?.low_price;
+  const gstPercent = config?.gst_rate_percent;
+  return Number.isFinite(gstPercent) && gstPercent >= 0 && gstPercent <= 100 &&
+    limits && typeof limits === "object" && !Array.isArray(limits) &&
+    Object.entries(limits).every(([metal, price]) => ORDER.includes(metal) && Number.isFinite(price) && price >= 0);
+}
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const round2 = v => Math.round(v * 100) / 100;
+const fmt = n => "₹" + Number(n).toLocaleString("en-IN", {maximumFractionDigits: 2});
+const num = n => Number(n).toLocaleString("en-IN", {maximumFractionDigits: 2});
+const NA = t => '<span class="na">' + t + '</span>';
 
 function ist(ts) {
   const dt = new Date(ts.slice(0, 19) + "Z");
   const p = Object.fromEntries(new Intl.DateTimeFormat("en-GB", {
     timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hour12: false
   }).formatToParts(dt).map(x => [x.type, x.value]));
-  return {date: p.year + "-" + p.month + "-" + p.day, hour: parseInt(p.hour, 10) % 24, dt: dt};
+  return {date: p.year + "-" + p.month + "-" + p.day, hour: parseInt(p.hour, 10) % 24, t: dt.getTime()};
 }
-const dayLabel = d => new Date(d + "T00:00:00Z").toLocaleDateString("en-IN", {day: "2-digit", month: "short", timeZone: "UTC"});
+const todayIst = () => ist(new Date().toISOString());
+const istStamp = ts => new Date(ist(ts).t).toLocaleString("en-IN", {timeZone: "Asia/Kolkata", day: "2-digit", month: "short",
+ hour: "2-digit", minute: "2-digit", hour12: true});
+
+// When the shop posted the rate (IST). Falls back to when the tracker saw it.
+function when(h) {
+  if (h.site_ts) return {date: h.site_ts.slice(0, 10), hour: parseInt(h.site_ts.slice(11, 13), 10), t: Date.parse(h.site_ts + ":00+05:30")};
+  return ist(h.ts);
+}
+
+// "07 Dec" this year, "07 Dec 25" for other years.
+function dayLabel(d) {
+  const sameYear = d.slice(0, 4) === todayIst().date.slice(0, 4);
+  return new Date(d + "T00:00:00Z").toLocaleDateString("en-IN", Object.assign({day: "2-digit", month: "short",
+    timeZone: "UTC"}, sameYear ? {} : {year: "2-digit"}));
+}
+const addDays = (d, n) => new Date(Date.parse(d + "T00:00:00Z") + n * DAY_MS).toISOString().slice(0, 10);
+
+// "Gold 22K (91.6%)" -> {big: "22K", small: "91.6% purity", tab: "22K", gold: true}
+function parts(k) {
+  const g = k.match(/^Gold\s+(\d+K)\s*\(([\d.]+%)\)/);
+  if (g) return {big: g[1], small: g[2] + " purity", tab: g[1], gold: true};
+  const s = k.match(/^Silver\s+([\d.]+%)/);
+  if (s) return {big: "Silver", small: s[1] + " purity", tab: "Silver " + s[1], gold: false};
+  return {big: k, small: "", tab: k, gold: false};
+}
+const sortKeys = keys => keys.slice().sort((a, b) => (ORDER.indexOf(a) + 1 || 99) - (ORDER.indexOf(b) + 1 || 99));
 
 function change(cur, prev) {
-  if (prev == null) return '<span class="chg flat">First reading</span>';
-  const d = cur - prev;
-  if (d === 0) return '<span class="chg flat">No change since previous reading</span>';
-  return '<span class="chg ' + (d > 0 ? "up" : "down") + '">' + (d > 0 ? "▲ +" : "▼ −") + fmt(Math.abs(d)) + ' since previous reading</span>';
+  if (prev == null) return "";
+  const d = round2(cur - prev);
+  if (d === 0) return '<span class="chg flat">No change since last update</span>';
+  return '<span class="chg ' + (d > 0 ? "up" : "down") + '">' + (d > 0 ? "▲ +" : "▼ −") + fmt(Math.abs(d)) +
+    ' since last update</span>';
 }
 
-function chart(points) {
-  if (points.length < 2) return '<div class="sub">The chart appears after two or more readings.</div>';
-  const W = 500, H = 220, L = 52, R = 12, T = 12, B = 28;
-  const ys = points.map(p => p.price);
-  let min = Math.min(...ys), max = Math.max(...ys);
-  if (min === max) { min -= 50; max += 50; }
-  const pad = (max - min) * 0.1; min -= pad; max += pad;
-  const x = i => L + (i / (points.length - 1)) * (W - L - R);
-  const y = v => T + (1 - (v - min) / (max - min)) * (H - T - B);
-  const path = points.map((p, i) => (i ? "L" : "M") + x(i).toFixed(1) + " " + y(p.price).toFixed(1)).join(" ");
-  let grid = "";
-  for (let k = 0; k <= 3; k++) {
-    const v = min + (k / 3) * (max - min), yy = y(v);
-    grid += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + yy + '" y2="' + yy + '" stroke="var(--line)"/>' +
-            '<text x="' + (L - 6) + '" y="' + (yy + 4) + '" text-anchor="end" font-size="11" fill="var(--muted)">' + Math.round(v).toLocaleString("en-IN") + '</text>';
+function delta(cur, prev) {
+  if (prev == null) return "";
+  const d = round2(cur - prev);
+  if (d === 0) return '<div class="d flat">No change</div>';
+  return '<div class="d ' + (d > 0 ? "up" : "down") + '">' + (d > 0 ? "▲ " : "▼ ") + fmt(Math.abs(d)) + '</div>';
+}
+
+function calculatorNumber(value) {
+  if (value == null || String(value).trim() === "") return null;
+  const parsed = Number(value);
+  return Number.isFinite(parsed) ? parsed : null;
+}
+
+function calculatorWeightValid(value) {
+  if (!/^\d*\.?\d*$/.test(String(value))) return false;
+  const grams = calculatorNumber(value), decimals = String(value).split(".")[1]?.length ?? 0;
+  return grams != null && grams > 0 && grams <= CALCULATOR_MAX_WEIGHT && decimals <= CALCULATOR_WEIGHT_DECIMAL_PLACES;
+}
+
+function calculatorMakingValid(value) {
+  if (!/^\d*\.?\d*$/.test(String(value))) return false;
+  const percent = calculatorNumber(value), decimals = String(value).split(".")[1]?.length ?? 0;
+  return percent != null && percent >= 0 && percent <= CALCULATOR_MAX_MAKING_PERCENT &&
+    decimals <= CALCULATOR_MAKING_DECIMAL_PLACES;
+}
+
+function calculatorKeydown(event) {
+  const allowed = ["Backspace", "Delete", "Tab", "ArrowLeft", "ArrowRight", "Home", "End"];
+  if (event.ctrlKey || event.metaKey || allowed.includes(event.key)) return;
+  const decimalAllowed = ["calc-weight", "calc-making"].includes(event.target.id);
+  if (/^\d$/.test(event.key) || (decimalAllowed && event.key === "." && !event.target.value.includes("."))) return;
+  event.preventDefault();
+}
+
+function sanitizeCalculatorInput(input) {
+  const isMaking = input.id === "calc-making";
+  if (!/^\d*\.?\d*$/.test(input.value)) input.value = "";
+  const [integer, fraction] = input.value.split(".");
+  const normalizedInteger = integer.replace(/^0+(?=\d)/, "");
+  input.value = fraction == null ? normalizedInteger : (normalizedInteger || "0") + "." + fraction;
+  if (isMaking && Number(input.value) > CALCULATOR_MAX_MAKING_PERCENT) input.value = "";
+  const decimal = input.value.indexOf(".");
+  const decimalPlaces = isMaking ? CALCULATOR_MAKING_DECIMAL_PLACES : CALCULATOR_WEIGHT_DECIMAL_PLACES;
+  if (decimal >= 0 && input.value.length - decimal - 1 > decimalPlaces) {
+    input.value = input.value.slice(0, decimal + decimalPlaces + 1);
   }
-  const dots = points.map((p, i) => '<circle cx="' + x(i) + '" cy="' + y(p.price) + '" r="3" fill="var(--gold)"/>').join("");
-  return '<svg viewBox="0 0 ' + W + ' ' + H + '">' + grid +
-    '<path d="' + path + '" fill="none" stroke="var(--gold)" stroke-width="2.5"/>' + dots +
-    '<text x="' + L + '" y="' + (H - 8) + '" font-size="11" fill="var(--muted)">' + points[0].label + '</text>' +
-    '<text x="' + (W - R) + '" y="' + (H - 8) + '" text-anchor="end" font-size="11" fill="var(--muted)">' + points[points.length - 1].label + '</text></svg>';
+  if (!isMaking && Number(input.value) > CALCULATOR_MAX_WEIGHT) input.value = "";
+  updateCalculator();
 }
 
-// Morning = before 2 PM IST, evening = 2 PM IST onwards. Latest reading in each slot wins.
+function finishCalculatorInput(input) {
+  if (input.id === "calc-weight" && calculatorNumber(input.value) === 0) input.value = "";
+  updateCalculator();
+}
+
+function calculatorTotals({rate, weight, makingPercent, gstMode}) {
+  if (!Number.isFinite(rate) || rate <= 0 || !calculatorWeightValid(weight) ||
+      !calculatorMakingValid(makingPercent) || !["incl", "excl"].includes(gstMode)) return null;
+  const grams = Number(weight), makingRate = Number(makingPercent);
+  const base = round2(rate * grams), making = round2(base * makingRate / 100);
+  const gst = round2(gstMode === "incl" ? (base + making) * (THRESHOLDS.gst_rate_percent / 100) : 0);
+  const total = round2(base + making + gst);
+  return [base, making, gst, total].every(Number.isFinite) ? {base, making, gst, total} : null;
+}
+
+function updateCalculator() {
+  const weight = document.getElementById("calc-weight").value;
+  const makingPercent = document.getElementById("calc-making").value;
+  const gstMode = document.getElementById("calc-gst").value;
+  const rate = DATA.latest[document.getElementById("calc-metal").value]?.price;
+  const amounts = calculatorTotals({rate, weight, makingPercent, gstMode});
+  const errors = [];
+  if (!calculatorWeightValid(weight)) errors.push("Weight: enter a value above 0 and at most 999999.9999 g (up to 4 decimals).");
+  if (!calculatorMakingValid(makingPercent)) errors.push("Making: enter a percentage from 0 to 99 (up to 2 decimals).");
+  if (!Number.isFinite(rate) || rate <= 0) errors.push("Selected metal has no valid rate.");
+  if (!["incl", "excl"].includes(gstMode)) errors.push("Select a GST option.");
+  if (!amounts && !errors.length) errors.push("Unable to calculate these values.");
+  const values = amounts ? [fmt(amounts.base), fmt(amounts.making), fmt(amounts.gst), fmt(amounts.total)] : ["—", "—", "—", "—"];
+  ["calc-base", "calc-making-amount", "calc-gst-amount", "calc-total"].forEach((id, i) => {
+    document.getElementById(id).textContent = values[i];
+  });
+  document.getElementById("calc-gst-label").textContent = gstMode === "incl" ? "GST (" + num(THRESHOLDS.gst_rate_percent) + "%)" : "GST (excluded)";
+  document.getElementById("calc-total-note").textContent = gstMode === "incl" ? "Incl. all charges" : "Excl. GST";
+  document.getElementById("calc-error").textContent = errors.join(" ");
+}
+
+function calculator() {
+  const gstPercent = num(THRESHOLDS.gst_rate_percent);
+  const options = sortKeys(Object.keys(DATA.latest))
+    .filter(metal => metal.startsWith("Gold ") || metal.startsWith("Silver "))
+    .map(metal => '<option value="' + esc(metal) + '"' + (metal === MAIN ? " selected" : "") + '>' +
+      esc(parts(metal).tab) + ' · ' + fmt(DATA.latest[metal].price) + '/g</option>').join("");
+  return '<section class="calculator" aria-labelledby="calculator-title"><div class="calculator-head"><h2 id="calculator-title">Calculator</h2>' +
+    '<label class="calculator-rate" for="calc-metal">Rate<select id="calc-metal" onchange="updateCalculator()" aria-label="Calculator metal and purity">'
+      + options + '</select></label></div><div class="calculator-fields">' +
+    '<label class="calculator-field">Weight (gm)<input id="calc-weight" type="text" inputmode="decimal" autocomplete="off" value="'
+      + CALCULATOR_DEFAULT_WEIGHT + '" onkeydown="calculatorKeydown(event)" oninput="sanitizeCalculatorInput(this)" onblur="finishCalculatorInput(this)"></label>' +
+    '<label class="calculator-field">Making (%)<input id="calc-making" type="text" inputmode="decimal" autocomplete="off" value="'
+      + CALCULATOR_DEFAULT_MAKING + '" onkeydown="calculatorKeydown(event)" oninput="sanitizeCalculatorInput(this)"></label>' +
+    '<label class="calculator-field">GST<select id="calc-gst" onchange="updateCalculator()"><option value="incl" selected>Incl. '
+      + gstPercent + '%</option><option value="excl">Excl. GST</option></select></label></div>' +
+    '<div class="calculator-results" aria-live="polite"><div class="calculator-breakdown">' +
+    '<div><span>Base value</span><strong id="calc-base">—</strong></div><div><span>Making charges</span><strong id="calc-making-amount">—</strong></div>' +
+    '<div><span id="calc-gst-label">GST (' + gstPercent + '%)</span><strong id="calc-gst-amount">—</strong></div></div>' +
+    '<div class="calculator-total"><span>Total Amount</span><strong id="calc-total">—</strong><small id="calc-total-note">Incl. all charges</small></div></div>' +
+    '<p id="calc-error" class="calculator-error" role="alert"></p>' +
+    '<p class="calculator-note">Estimate only; stones, wastage, discounts, and shop-specific charges are not included.</p></section>';
+}
+
+function trendData(points, days) {
+  const end = Date.now(), start = end - days * DAY_MS;
+  const before = points.filter(p => p.t < start).pop();
+  const active = points.filter(p => p.t >= start && p.t <= end);
+  const visible = (before ? [{...before, t: start, label: dayLabel(new Date(start).toISOString().slice(0, 10))}] : []).concat(active);
+  if (!visible.length) return null;
+  const last = visible[visible.length - 1];
+  let high = visible[0], low = visible[0];
+  visible.forEach(p => {
+    if (p.price >= high.price) high = p;
+    if (p.price <= low.price) low = p;
+  });
+  return {visible, high, low, change: last.price - visible[0].price};
+}
+
+function trendControls() {
+  return TREND_RANGES.map(r => '<button class="range-tab' + (r.days === RANGE_DAYS ? ' on' : '') +
+    '" aria-pressed="' + (r.days === RANGE_DAYS) + '" onclick="setRange(' + r.days + ')">' + r.label + '</button>').join("");
+}
+
+function trendMetrics(stats) {
+  const pct = stats.visible[0].price ? stats.change / stats.visible[0].price * 100 : 0;
+  const sign = stats.change > 0 ? "+" : stats.change < 0 ? "−" : "";
+  const move = '<span class="' + (stats.change > 0 ? "up" : stats.change < 0 ? "down" : "flat") + '">' +
+    sign + num(Math.abs(round2(pct))) + '%</span> <small>(' + (stats.change < 0 ? "−" : stats.change > 0 ? "+" : "") +
+    fmt(Math.abs(round2(stats.change))) + ')</small>';
+  const items = [["HIGH", fmt(stats.high.price) + ' <small>/g</small>'], ["LOW", fmt(stats.low.price) + ' <small>/g</small>']];
+  if (stats.visible.length > 1) items.push([TREND_RANGES.find(r => r.days === RANGE_DAYS).label + " CHANGE", move]);
+  return '<div class="trend-metrics' + (items.length === 2 ? ' sparse' : '') + '">' + items.map(item => '<div class="trend-metric"><label>' + item[0] +
+    '</label><b>' + item[1] + '</b></div>').join("") + '</div>';
+}
+
+function chartDateLabels(points, fontSize, bottom, left, width, right) {
+  const start = points[0].t, end = points[points.length - 1].t;
+  let previous = "", html = "";
+  for (let i = 0; i <= 4; i++) {
+    const t = start + (end - start) * i / 4, label = dayLabel(ist(new Date(t).toISOString()).date);
+    if (label === previous) continue;
+    previous = label;
+    const xx = left + (width - left - right) * i / 4;
+    html += '<line x1="' + xx + '" x2="' + xx + '" y1="' + bottom + '" y2="' + (bottom + 4) + '" stroke="var(--muted)"/>' +
+      '<text x="' + xx + '" y="' + (bottom + 20) + '" text-anchor="middle" font-size="' + fontSize + '" fill="var(--muted)">' + label + '</text>';
+  }
+  return html;
+}
+
+function chartGeometry(points, phone) {
+  const W = phone ? 360 : 640, H = 250, L = phone ? 66 : 74, R = 12, T = 12, B = 34, fs = phone ? 11 : 10;
+  const values = points.map(p => p.price), low = Math.min(...values), high = Math.max(...values);
+  const pad = Math.max((high - low) * 0.12, Math.max(Math.abs(high), 1) * 0.004);
+  const min = low - pad, max = high + pad;
+  const t0 = points[0].t, t1 = points[points.length - 1].t;
+  const x = (p, i) => L + (t1 > t0 ? (p.t - t0) / (t1 - t0) : i / (points.length - 1)) * (W - L - R);
+  const y = v => T + (1 - (v - min) / (max - min)) * (H - T - B);
+  const path = points.map((p, i) => (i ? "L" : "M") + x(p, i).toFixed(1) + " " + y(p.price).toFixed(1)).join(" ");
+  return {W, H, L, R, T, B, fs, min, max, x, y, path};
+}
+
+function chartGrid(g, metal) {
+  let html = "";
+  for (let k = 0; k <= 3; k++) {
+    const value = g.min + k / 3 * (g.max - g.min), yy = g.y(value);
+    html += '<line class="chart-grid" x1="' + g.L + '" x2="' + (g.W - g.R) + '" y1="' + yy + '" y2="' + yy + '"/>' +
+      '<text x="' + (g.L - 7) + '" y="' + (yy + 3) + '" text-anchor="end" font-size="' + g.fs + '" fill="var(--muted)">' + fmt(round2(value)) + '</text>';
+  }
+  const limit = thresholdFor(metal);
+  if (limit != null && limit > g.min && limit < g.max) html += '<line x1="' + g.L + '" x2="' + (g.W - g.R) + '" y1="' + g.y(limit) + '" y2="' + g.y(limit) +
+    '" stroke="var(--low)" stroke-dasharray="5 4"/>';
+  return html;
+}
+
+function chart(points, metal) {
+  const g = chartGeometry(points, isPhone()), last = points[points.length - 1], bottom = g.H - g.B;
+  const lastX = g.x(last, points.length - 1), area = g.path + ' L' + lastX.toFixed(1) + ' ' + bottom +
+    ' L' + g.x(points[0], 0).toFixed(1) + ' ' + bottom + ' Z';
+  const dots = points.map((p, i) => isLow(metal, p.price) ? '<circle cx="' + g.x(p, i) + '" cy="' + g.y(p.price) + '" r="4" fill="var(--low)"/>' : "").join("");
+  return '<svg viewBox="0 0 ' + g.W + ' ' + g.H + '" role="img" aria-label="Price trend from ' + points[0].label + ' to ' + last.label + '">' +
+    '<defs><linearGradient id="trend-fill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="var(--gold)" stop-opacity=".22"/><stop offset="100%"
+      stop-color="var(--gold)" stop-opacity=".015"/></linearGradient></defs>' +
+    chartGrid(g, metal) + '<path class="chart-area" d="' + area + '"/><path class="chart-line" d="' + g.path + '"/>' + dots +
+    '<line class="chart-guide" x1="' + lastX + '" x2="' + lastX + '" y1="' + g.T + '" y2="' + bottom + '"/>' +
+    '<circle class="chart-end" cx="' + lastX + '" cy="' + g.y(last.price) + '" r="4"/>' +
+    chartDateLabels(points, g.fs, bottom, g.L, g.W, g.R) + '</svg>';
+}
+
+// A reading exists only when the shop posted a new rate. Latest update in each slot wins.
+function cell(price, isToday, slotStarted, metal) {
+  if (isLow(metal, price)) return '<td class="lowcell"><span class="low">' + fmt(price) + '</span></td>';
+  if (price != null) return '<td>' + fmt(price) + '</td>';
+  if (isToday) return '<td>' + (slotStarted ? NA("Not updated yet") : "—") + '</td>';
+  return '<td>' + NA("No update") + '</td>';
+}
+
 function dailyRows(metal) {
   const days = {};
-  DATA.history.filter(h => h.metal === metal).forEach(h => {
-    const s = ist(h.ts), slot = s.hour < 14 ? "am" : "pm";
+  const hist = DATA.history.filter(h => h.metal === metal);
+  hist.forEach(h => {
+    const s = when(h), slot = s.hour < EVENING_HOUR ? "am" : "pm";
     (days[s.date] = days[s.date] || {})[slot] = h.price;
   });
-  return Object.keys(days).sort().reverse().slice(0, 30).map(d => {
-    const a = days[d].am, b = days[d].pm;
+  const now = todayIst();
+  const first = hist.length ? hist.map(h => when(h).date).sort()[0] : now.date;
+  const rows = [];
+  for (let k = 0; k < TABLE_DAYS; k++) {
+    const d = addDays(now.date, -k);
+    if (d < first) break;
+    const a = (days[d] || {}).am, b = (days[d] || {}).pm, isToday = d === now.date;
     let diff = "—";
     if (a != null && b != null) {
-      const c = b - a;
+      const c = round2(b - a);
       diff = c === 0 ? '<span class="flat">0</span>' :
-        '<span class="' + (c > 0 ? "up" : "down") + '">' + (c > 0 ? "+" : "−") + Math.abs(c).toLocaleString("en-IN") + '</span>';
+        '<span class="' + (c > 0 ? "up" : "down") + '">' + (c > 0 ? "+" : "−") + num(Math.abs(c)) + '</span>';
     }
-    return '<tr><td>' + dayLabel(d) + '</td><td>' + (a != null ? fmt(a) : "—") + '</td><td>' + (b != null ? fmt(b) : "—") + '</td><td>' + diff + '</td></tr>';
-  }).join("");
+    rows.push('<tr><td>' + dayLabel(d) + '</td>' + cell(a, isToday, true, metal) +
+      cell(b, isToday, now.hour >= EVENING_HOUR, metal) + '<td>' + diff + '</td></tr>');
+  }
+  return rows.join("");
+}
+
+function tabs(selected) {
+  return sortKeys(Object.keys(DATA.latest)).map(k =>
+    '<button class="tab' + (k === selected ? ' on' : '') + '" role="tab" aria-selected="' + (k === selected) + '" data-m="' + esc(k) +
+    '" onclick="render(this.dataset.m)">' + esc(parts(k).tab) + '</button>').join("");
+}
+
+function trendPanel(metal, series) {
+  const metalParts = parts(metal);
+  const chartContent = series && series.visible.length > 1 ? '<div class="trend-chart">' + chart(series.visible, metal) + '</div>' :
+    '<div class="trend-note">The chart needs at least two recorded rate updates.</div>';
+  const coverage = series && series.visible[0].t > Date.now() - RANGE_DAYS * DAY_MS ?
+    '<div class="trend-foot">Showing available history for this range.</div>' : '';
+  return '<section class="trend"><div class="trend-head"><div class="trend-title">' + (metalParts.gold ? "Gold" : "Silver") +
+    ' Price Trend (' + esc(metalParts.tab) + ')</div>' +
+    '<div class="trend-controls"><div class="range-tabs" role="group" aria-label="Chart time range">' + trendControls() + '</div></div></div>' +
+    (series ? trendMetrics(series) : '') + chartContent + coverage + '</section>';
+}
+
+function historyTable(metal, hasLow) {
+  return '<div class="head"><h2>Morning vs evening <span class="unit">per gram</span></h2>' +
+    '<details class="info"><summary aria-label="About this table">ⓘ</summary><div class="tip">Based on the shop\'s "Last updated" time. ' +
+    'Morning = before 2 PM IST · Evening = 2 PM IST onwards.</div></details></div>' +
+    '<table><tr><th>Date</th><th>Morning</th><th>Evening</th><th>Change</th></tr>' + dailyRows(metal) + '</table>' +
+    (hasLow ? '<div class="sub legend"><span class="sw"></span> <span class="low">Blue</span> = below ' + fmt(thresholdFor(metal)) + '</div>' : '');
 }
 
 function render(metal) {
+  CURRENT = metal;
   const points = DATA.history.filter(h => h.metal === metal)
-    .map(h => ({price: h.price, label: dayLabel(ist(h.ts).date)}));
-  document.getElementById("detail").innerHTML =
-    '<div class="chartbox">' + chart(points) + '</div>' +
-    '<div class="head"><h2>Morning vs evening (per gram)</h2></div>' +
-    '<table><tr><th>Date</th><th>Morning</th><th>Evening</th><th>Change</th></tr>' + dailyRows(metal) + '</table>' +
-    '<div class="sub" style="margin-top:8px">Morning = before 2 PM IST · Evening = 2 PM IST onwards</div>';
+    .map(h => { const s = when(h); return {price: h.price, t: s.t, label: dayLabel(s.date)}; })
+    .sort((p, q) => p.t - q.t);
+  document.getElementById("tabs").innerHTML = tabs(metal);
+  document.getElementById("detail").innerHTML = trendPanel(metal, trendData(points, RANGE_DAYS)) +
+    historyTable(metal, points.some(p => isLow(metal, p.price)));
 }
 
-fetch("rates.json?" + Date.now())
-  .then(r => { if (!r.ok) throw new Error("rates.json not found yet"); return r.json(); })
-  .then(d => {
-    DATA = d;
-    const L = d.latest, m = L[MAIN];
-    if (!m) throw new Error("No 22K rate saved yet");
-    const chk = ist(d.checked).dt.toLocaleString("en-IN", {timeZone: "Asia/Kolkata", day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit", hour12: true});
-    document.getElementById("top").innerHTML =
-      '<div class="upd">Site updated: ' + m.site_updated + '</div>' +
-      '<div class="sub">Last checked: ' + chk + ' IST</div>';
+function setRange(days) {
+  if (!TREND_RANGES.some(range => range.days === days) || !CURRENT) return;
+  RANGE_DAYS = days;
+  render(CURRENT);
+}
 
-    let html = '<div class="hero"><div class="label">22K gold · per gram</div>' +
-      '<div class="price">' + fmt(m.price) + '</div>' + change(m.price, m.prev) +
-      '<div class="sub" style="margin:8px 0 0">1 sovereign (8 g): ' + fmt(m.price * 8) + '</div></div>';
-    html += '<div class="grid">';
-    Object.keys(L).filter(k => k !== MAIN).forEach(k => {
-      html += '<div class="card"><div class="n">' + k + '</div><div class="p">' + fmt(L[k].price) + '</div></div>';
-    });
-    html += '</div><div class="head"><h2>Price history</h2><select onchange="render(this.value)">' +
-      Object.keys(L).map(k => '<option' + (k === MAIN ? " selected" : "") + '>' + k + '</option>').join("") +
-      '</select></div><div id="detail"></div>';
-    document.getElementById("app").innerHTML = html;
-    render(MAIN);
+function topBanner(d, m) {
+  const now = todayIst();
+  const notToday = !!(m.site_date && m.site_date !== now.date);
+  const stale = Date.now() - ist(d.checked).t > STALE_HOURS * 3600000;
+  const time = (m.site_updated || "").split(", ")[1];
+  const updated = !m.site_updated ? "time unknown" : notToday || !time ? esc(m.site_updated) : "today, " + esc(time.replace(/^0/, ""));
+  let html = '<div class="status"><span class="dot' + (notToday || d.failed_at || stale ? ' warnd' : '') + '"></span>' +
+    '<span>Updated ' + updated + '</span>' +
+    '<button class="refresh" onclick="location.reload()" aria-label="Refresh rates" title="Refresh">↻</button></div>';
+  if (notToday) {
+    html += '<div class="alert">Today\'s rate not updated yet</div><div class="sub">' +
+      (now.hour < USUAL_UPDATE_HOUR ? 'The shop usually updates around 10 AM. ' : '') + 'Showing last rate from ' + esc(m.site_updated) + '</div>';
+  }
+  if (d.failed_at) {
+    html += '<div class="warn">⚠ Values not updated — the latest update attempt (' + istStamp(d.failed_at) + ' IST) failed. Showing the last saved rates.</div>';
+  }
+  if (stale) html += '<div class="warn">Tracker hasn\'t checked the site recently — data may be stale.</div>';
+  const lastRun = d.failed_at || d.checked;
+  if (lastRun) html += '<div class="sub lastrun">Last tracker run: ' + istStamp(lastRun) + ' IST' + (d.failed_at ? ' (failed)' : '') + '</div>';
+  return {html: html, notToday: notToday};
+}
+
+function hero(main, m, top, failed) {
+  const p = parts(main), low = isLow(main, m.price);
+  const note = top.notToday ? "Last available rate" : failed ? "Not updated" : "";
+  return '<div class="hero' + (low ? ' lowhero' : '') + '">' +
+    (low ? '<div class="lowbadge">▼ Below ' + fmt(thresholdFor(main)) + '</div>' : '') +
+    '<div class="hero-row"><div>' +
+    '<div class="kt"><b>' + esc(p.big) + (p.gold ? ' Gold' : '') + '</b> <span>' + esc(p.small) + ' · per gram</span></div>' +
+    '<div class="price' + (low ? ' low' : '') + '">' + fmt(m.price) + '</div>' +
+    (main === MAIN ? '<div id="pothys" class="pothys"></div>' : '') + change(m.price, m.prev) +
+    (note ? '<div class="na">' + note + '</div>' : '') + '</div>' +
+    (p.gold ? '<div class="sov"><div class="na">1 sovereign (8 g)</div><div class="sovp">' + fmt(round2(m.price * 8)) + '</div></div>' : '') +
+    '</div></div>';
+}
+
+function card(big, small, cur, perKg) {
+  return '<div class="card"><div class="n"><b>' + esc(big) + '</b><span>' + esc(small) + '</span></div>' +
+    '<div class="p">' + fmt(cur.price) + '</div>' + delta(cur.price, cur.prev) +
+    (perKg ? '<div class="na">' + fmt(round2(cur.price * 1000)) + ' / kg</div>' : '') + '</div>';
+}
+
+function cards(L, main) {
+  const others = sortKeys(Object.keys(L)).filter(k => k !== main);
+  const mergeSilver = SILVER.every(k => others.includes(k)) && L[SILVER[0]].price === L[SILVER[1]].price;
+  const html = others.filter(k => !(mergeSilver && k === SILVER[0])).map(k => {
+    const p = parts(k);
+    if (mergeSilver && k === SILVER[1]) return card("Silver", "91.6% & 100% purity", L[k], true);
+    return card(p.big, p.small, L[k], !p.gold && p.big === "Silver");
+  }).join("");
+  return html ? '<div class="grid">' + html + '</div>' : "";
+}
+
+const todayEl = document.getElementById("today");
+if (todayEl) {
+  const p = Object.fromEntries(new Intl.DateTimeFormat("en-IN", {weekday: "short", day: "2-digit", month: "short", year: "numeric", timeZone: "Asia/Kolkata"})
+    .formatToParts(new Date()).map(x => [x.type, x.value]));
+  todayEl.textContent = p.weekday + ", " + p.day + " " + p.month + " " + p.year;   // "Mon, 07 Dec 2026"
+}
+
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+
+// Pothys 22K price (reference only): shown next to the Saravana 22K price only when it differs.
+function showPothys(pothys, saravanaPrice) {
+  const el = document.getElementById("pothys");
+  if (!el || !pothys || typeof pothys.price !== "number" || !(pothys.price > 0) || pothys.price === saravanaPrice) return;
+  el.textContent = "Pothys " + fmt(pothys.price);
+}
+
+function loadPothys(saravanaPrice) {
+  fetch("pothys.json?" + Date.now())
+    .then(response => response.ok ? response.json() : null)
+    .then(pothys => showPothys(pothys, saravanaPrice))
+    .catch(() => {});
+}
+
+class NoData extends Error {}
+
+function fetchJson(path, notFoundMessage) {
+  return fetch(path + "?" + Date.now()).then(response => {
+    if (response.status === 404 && notFoundMessage) throw new NoData(notFoundMessage);
+    if (!response.ok) throw new Error("Could not load " + path + " (HTTP " + response.status + ")");
+    return response.json();
+  });
+}
+
+Promise.all([fetchJson("rates.json", "No rates saved yet"), fetchJson("thresholds.json")])
+  .then(([d, thresholds]) => {
+    if (!validSettings(thresholds)) throw new Error("thresholds.json has invalid settings");
+    DATA = d;
+    THRESHOLDS = thresholds;
+    const L = d.latest, keys = Object.keys(L);
+    if (!keys.length) throw new NoData("No rates saved yet");
+    const main = L[MAIN] ? MAIN : sortKeys(keys)[0], m = L[main];
+    const top = topBanner(d, m);
+    document.getElementById("top").innerHTML = top.html;
+    const app = document.getElementById("app");
+    app.innerHTML =
+      '<div class="col-a">' + hero(main, m, top, d.failed_at) + cards(L, main) + (L[MAIN] ? calculator() : '') + '</div>' +
+      '<div class="col-b"><div class="head"><h2>Price history</h2></div><div id="tabs" class="tabs" role="tablist"></div><div id="detail"></div></div>';
+    app.className = "ready";
+    render(main);
+    if (L[MAIN]) updateCalculator();
+    if (main === MAIN) loadPothys(m.price);
   })
   .catch(e => {
-    document.getElementById("app").innerHTML = '<div class="err">' + e.message +
-      '. Run the "Track gold rate" workflow once, then refresh.</div>';
+    document.getElementById("app").innerHTML = '<div class="err">' + esc(e.message) +
+      (e instanceof NoData ? '. Run the "Track gold rate" workflow once, then refresh.' : '. Please try again later.') + '</div>';
   });
 </script>
 </body>
