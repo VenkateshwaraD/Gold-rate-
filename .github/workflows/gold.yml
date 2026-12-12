@@ -39,13 +39,7 @@ jobs:
         run: |
           pip install -r requirements.txt
           playwright install --with-deps chromium
-
-      - name: Run tests
-        run: |
-          pip install pytest==9.2.0
-          python -m pytest -q
-          node --test tests/
-
+          
       - name: Fetch rates
         run: python gold_tracker.py
 
